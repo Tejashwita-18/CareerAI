@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+venv/
+
+# Secrets (never commit these)
+.env
+.streamlit/secrets.toml
+
+# Personal files kept out of the public repo
+src/data/
+_backup_before_rebuild/
+Claude outputs/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest
+.pytest_cache/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+Graduate Data Analyst
+Harbour & Co. (fictional company) - Sydney, NSW - Full time
+
+About the role
+Harbour & Co. is a growing retail group with 60 stores across Australia. We're looking for a Graduate Data Analyst to join our Insights team and help store and marketing teams make better decisions with data.
+
+What you'll do
+- Write SQL queries to pull and combine sales, stock and customer data
+- Build and maintain dashboards in Power BI for store and regional managers
+- Clean and analyse data in Python to answer business questions
+- Run statistical analysis on promotions and pricing experiments
+- Present clear findings and recommendations to stakeholders
+
+What you'll bring
+- A degree in data science, statistics, business analytics or similar
+- Strong SQL skills
+- Experience with Python (Pandas) for data analysis
+- Experience with a BI tool such as Power BI or Tableau
+- Good knowledge of Excel
+- Strong written and verbal communication skills, and confidence with stakeholder management
+
+Nice to have
+- Experience with AWS or another cloud platform
+- Exposure to dbt or Airflow
+- A/B testing experience
+
+What we offer
+- Hybrid work (3 days in our Sydney office)
+- Mentoring from senior analysts and a yearly learning budget

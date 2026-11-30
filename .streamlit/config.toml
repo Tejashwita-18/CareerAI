@@ -1,0 +1,64 @@
+# Streamlit settings for CareerAI.
+# Docs: https://docs.streamlit.io/develop/api-reference/configuration/config.toml
+
+[server]
+enableStaticServing = true      # serves the fonts in /static
+maxUploadSize = 10              # MB
+
+[client]
+toolbarMode = "viewer"          # no developer tools for visitors (the theme switch uses this menu)
+showErrorDetails = "none"       # never show raw tracebacks to visitors
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "Instrument Sans, system-ui, sans-serif"
+headingFont = "Bricolage Grotesque, system-ui, sans-serif"
+baseRadius = "10px"
+buttonRadius = "10px"
+showWidgetBorder = true
+
+[[theme.fontFaces]]
+family = "Instrument Sans"
+url = "app/static/fonts/InstrumentSans.woff2"
+weight = "400 700"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Instrument Sans"
+url = "app/static/fonts/InstrumentSans-Italic.woff2"
+weight = "400 700"
+style = "italic"
+
+[[theme.fontFaces]]
+family = "Bricolage Grotesque"
+url = "app/static/fonts/BricolageGrotesque.woff2"
+weight = "200 800"
+style = "normal"
+
+[theme.light]
+primaryColor = "#2445D9"
+backgroundColor = "#F6F7FA"
+secondaryBackgroundColor = "#ECEFF5"
+textColor = "#17213B"
+borderColor = "#D5DAE5"
+linkColor = "#2445D9"
+greenColor = "#1F8A34"
+redColor = "#C8304F"
+orangeColor = "#B86E00"
+yellowColor = "#B88A00"
+blueColor = "#2445D9"
+
+[theme.dark]
+primaryColor = "#8FA4FF"
+backgroundColor = "#0F1320"
+secondaryBackgroundColor = "#1A2033"
+textColor = "#E8ECF6"
+borderColor = "#2C3550"
+linkColor = "#A9B9FF"
+greenColor = "#4ADE80"
+redColor = "#FB7185"
+orangeColor = "#FBBF24"
+yellowColor = "#FCD34D"
+blueColor = "#8FA4FF"

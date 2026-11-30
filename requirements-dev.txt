@@ -1,0 +1,4 @@
+# Extra packages for running the tests and rebuilding the sample resume.
+-r requirements.txt
+pytest==9.1.1
+reportlab==5.0.1
