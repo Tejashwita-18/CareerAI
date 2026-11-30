@@ -50,6 +50,10 @@ CSS = """
 /* Streamlit's own menu stays in the page (the Light/Dark switch uses it)
    but is hidden, and kept invisible while the switch opens it. */
 [data-testid="stMainMenu"] { visibility: hidden; }
+
+/* Streamlit Cloud adds Fork and GitHub buttons here, which would sit on top
+   of the brand bar. The brand bar already links to the code. */
+[data-testid="stToolbarActions"] { display: none !important; }
 body.careerai-quiet-menu [data-testid="stMainMenuPopover"] { opacity: 0 !important; pointer-events: none; }
 
 .block-container {
@@ -276,7 +280,21 @@ body.careerai-quiet-menu [data-testid="stMainMenuPopover"] { opacity: 0 !importa
 .st-key-resume_panel [data-testid="stElementContainer"]:has([data-testid="stFileUploader"]) { flex: 1 1 auto; display: flex; }
 .st-key-resume_panel [data-testid="stFileUploader"] { flex: 1 1 auto; display: flex; flex-direction: column; }
 .st-key-resume_panel [data-testid="stFileUploader"] > section,
-.st-key-resume_panel [data-testid="stFileUploaderDropzone"] { flex: 1 1 auto; align-items: center; }
+.st-key-resume_panel [data-testid="stFileUploaderDropzone"] {
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+/* Keep the Upload button and the size hint together in the middle,
+   whether Streamlit lays them out side by side or stacked. */
+.st-key-resume_panel [data-testid="stFileUploaderDropzoneInstructions"] {
+  flex: 0 1 auto;
+  align-self: center;
+  justify-content: center;
+  text-align: center;
+}
 
 /* ---------- Buttons ---------- */
 

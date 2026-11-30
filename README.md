@@ -6,8 +6,7 @@
 
 **See how well your resume fits a job, and what to change before you apply.**
 
-<!-- After deploying, replace YOUR-APP-NAME below with your Streamlit app's address. -->
-[**Try the live app**](https://YOUR-APP-NAME.streamlit.app)
+[**Try the live app**](https://careerai-tejashwita.streamlit.app)
 
 [![Tests](https://github.com/Tejashwita-18/CareerAI/actions/workflows/tests.yml/badge.svg)](https://github.com/Tejashwita-18/CareerAI/actions/workflows/tests.yml)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-blue)
@@ -156,7 +155,7 @@ What happened on each try:
 
 5. Choose a custom address (for example `careerai-tejashwita.streamlit.app`) and select **Deploy**.
 
-Then put your app's address in the "Try the live app" link at the top of this README.
+Then update the "Try the live app" link at the top of this README with your app's address.
 
 ## Run the tests
 
