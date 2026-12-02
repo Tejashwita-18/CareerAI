@@ -19,9 +19,9 @@ from src.parsers.jd_parser import parse_jd_file, parse_jd_text, parse_jd_url
 from src.parsers.resume_parser import parse_resume
 from src.ui.footer import render_footer
 from src.ui.header import render_header
-from src.ui.results import render_results
+from src.ui.results import render_results, render_welcome
 from src.ui.theme import load_theme
-from src.ui.upload_section import JD_MODES, render_actions, render_api_key_box, render_inputs
+from src.ui.upload_section import CHECK_BUTTON, JD_MODES, render_sidebar
 
 APP_DIR = Path(__file__).resolve().parent
 SAMPLES_DIR = APP_DIR / "assets" / "samples"
@@ -29,10 +29,10 @@ SAMPLES_DIR = APP_DIR / "assets" / "samples"
 logger = logging.getLogger("careerai")
 
 st.set_page_config(
-    page_title="CareerAI · Does your resume fit the job?",
+    page_title="CareerAI: check your resume against a job ad",
     page_icon=str(APP_DIR / "static" / "favicon.png"),
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="auto",       # open on computers, closed on phones
 )
 
 
@@ -141,7 +141,7 @@ def run_analysis(resume, job, resume_label, job_label, signature):
     st.session_state.result = result
     st.session_state.result_labels = (resume_label, job_label)
     st.session_state.result_signature = signature
-    st.session_state.scroll_to_results = True
+    st.session_state.close_sidebar_on_phone = True
 
 
 def check_user_inputs(inputs, error_slot):
@@ -170,47 +170,66 @@ def check_sample():
 # Page
 # ----------------------------------------------------------------------
 
-def main():
-    load_theme()
-    render_header()
+# On a phone the side panel covers the page, so close it once results are ready.
+CLOSE_SIDEBAR_ON_PHONE = """
+<script>
+setTimeout(function () {
+  if (window.innerWidth > 760) { return; }
+  var sidebar = document.querySelector('[data-testid="stSidebar"]');
+  var button = document.querySelector('[data-testid="stSidebarCollapseButton"] button');
+  if (sidebar && button && sidebar.getAttribute("aria-expanded") === "true") { button.click(); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}, 250);
+</script>
+"""
 
-    inputs = render_inputs()
-    _, ai_mode = get_api_key()
-    check_clicked, sample_clicked = render_actions(ai_mode)
-    error_slot = st.empty()
-    render_api_key_box(server_has_key=bool(read_secret("GEMINI_API_KEY")))
+UNEXPECTED_ERROR = (
+    "Something unexpected went wrong while checking your resume. Please try again. "
+    "If it keeps happening, try a different file."
+)
 
+
+def run_safely(action, error_slot, *args):
+    """Run an analysis, showing a friendly message if anything breaks."""
     try:
-        if check_clicked:
-            check_user_inputs(inputs, error_slot)
-        elif sample_clicked:
-            check_sample()
+        action(*args)
     except Exception:
         logger.exception("Analysis failed")
-        error_slot.error(
-            "Something unexpected went wrong while checking your resume. Please try again. "
-            "If it keeps happening, try a different file.",
-            icon=":material/error:",
-        )
+        error_slot.error(UNEXPECTED_ERROR, icon=":material/error:")
+
+
+def main():
+    load_theme()
+
+    _, ai_mode = get_api_key()
+    inputs, check_clicked, sample_clicked, error_slot = render_sidebar(
+        ai_mode, server_has_key=bool(read_secret("GEMINI_API_KEY"))
+    )
+
+    if check_clicked:
+        run_safely(check_user_inputs, error_slot, inputs, error_slot)
+    elif sample_clicked:
+        run_safely(check_sample, error_slot)
 
     result = st.session_state.get("result")
-    if result is not None:
+    render_header(st.session_state.result_labels if result is not None else None)
+
+    if result is None:
+        if render_welcome():
+            main_error = st.empty()
+            run_safely(check_sample, main_error)
+            if st.session_state.get("result") is not None:
+                st.rerun()
+    else:
         saved_signature = st.session_state.get("result_signature")
         if saved_signature and saved_signature != input_signature(inputs):
-            st.info("Your inputs have changed since these results. Select **Check my resume** to update them.",
+            st.info(f"Your inputs have changed since these results. Select **{CHECK_BUTTON}** to update them.",
                     icon=":material/refresh:")
 
-        resume_label, job_label = st.session_state.result_labels
-        render_results(result, resume_label, job_label)
+        render_results(result)
 
-        if st.session_state.pop("scroll_to_results", False):
-            st.html(
-                "<script>setTimeout(function () {"
-                "var target = document.querySelector('.st-key-results');"
-                "if (target) { target.scrollIntoView({behavior: 'smooth', block: 'start'}); }"
-                "}, 250);</script>",
-                unsafe_allow_javascript=True,
-            )
+        if st.session_state.pop("close_sidebar_on_phone", False):
+            st.html(CLOSE_SIDEBAR_ON_PHONE, unsafe_allow_javascript=True)
 
     render_footer()
 

@@ -6,7 +6,7 @@
 
 **See how well your resume fits a job, and what to change before you apply.**
 
-[**Try the live app**](https://careerai-tejashwita.streamlit.app)
+[**Try the live app**](https://careerai-fitcheck.streamlit.app)
 
 [![Tests](https://github.com/Tejashwita-18/CareerAI/actions/workflows/tests.yml/badge.svg)](https://github.com/Tejashwita-18/CareerAI/actions/workflows/tests.yml)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-blue)
@@ -25,14 +25,16 @@ You add your resume and a job ad. CareerAI then:
 - **Finds the skills the job asks for** and splits them into *required* and *nice to have*, based on the ad's own headings ("Requirements", "Nice to have", "Desirable" and so on).
 - **Checks which of those skills your resume shows**, using whole-word matching across 160+ skills and their common spellings ("Power BI", "PowerBI", "Power-BI").
 - **Scores your resume for ATS readiness** (contact details, LinkedIn, standard sections, length, and whether you use numbers to show results).
+- **Shows everything on one dashboard:** score cards (match score, must-haves, nice-to-haves, ATS score), a chart of the job's skills by area, an ATS breakdown chart, the summary and next steps, and a details panel with the full skills table, bullet rewrites, a learning plan and the job ad.
+- **Highlights the skills in the job ad itself:** green for skills on your resume, red for missing must-haves and amber for missing nice-to-haves.
 - **Writes personalised feedback with Google Gemini:** strengths, gaps, rewritten resume bullets, keywords to add and what to learn next.
 - **Lets you download a report** of everything as a Markdown file.
 
-It has a Light/Dark switch at the top (your choice is remembered), works on desktop and mobile, and has a **Try it with a sample resume** button so anyone can see it in action without uploading anything.
+You add your files in the side panel. It has a Light/Dark switch at the top (your choice is remembered), works on desktop and mobile, and has a **Try with a sample resume** button so anyone can see it in action without uploading anything.
 
-| Results | Skills (dark mode) |
+| Results | Results (dark mode) |
 |---|---|
-| ![Results with skill match and ATS scores](assets/screenshots/results.png) | ![Skills tab in dark mode](assets/screenshots/skills-dark.png) |
+| ![Results with skill match and ATS scores](assets/screenshots/results.png) | ![Results in dark mode](assets/screenshots/results-dark.png) |
 
 ## How the match score works
 
@@ -153,7 +155,7 @@ What happened on each try:
    GEMINI_API_KEY = "your-key-here"
    ```
 
-5. Choose a custom address (for example `careerai-tejashwita.streamlit.app`) and select **Deploy**.
+5. Choose a custom address (for example `careerai-fitcheck.streamlit.app`) and select **Deploy**.
 
 Then update the "Try the live app" link at the top of this README with your app's address.
 
@@ -227,4 +229,4 @@ Files are read in memory and never saved. When AI feedback is on, the text of th
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The fonts (Bricolage Grotesque and Instrument Sans) are under the SIL Open Font License; their licence files are in `static/fonts/`.
+MIT. See [LICENSE](LICENSE). The font (IBM Plex Sans) is under the SIL Open Font License; its licence file is in `static/fonts/`.

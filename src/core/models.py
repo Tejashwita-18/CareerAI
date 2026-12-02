@@ -101,3 +101,4 @@ class AnalysisResult:
     jd_word_count: int
     jd_source: str = ""
     feedback: AIFeedback = None
+    jd_text: str = ""            # kept so the job ad can be shown with skills highlighted

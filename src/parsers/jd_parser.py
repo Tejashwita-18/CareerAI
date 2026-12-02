@@ -196,6 +196,12 @@ def _match_heading(line):
     return None, ""
 
 
+def is_section_heading(line):
+    """True if a line is a heading such as "Requirements" or "Nice to have"."""
+    kind, rest = _match_heading(line)
+    return kind is not None and not rest
+
+
 def split_required_preferred(text):
     """
     Split a job description into (required_text, preferred_text).

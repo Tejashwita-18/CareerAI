@@ -156,7 +156,7 @@ def test_redirect_to_private_address_is_blocked(monkeypatch):
 
 def test_blocked_site_message(monkeypatch, public_dns):
     fake_session(monkeypatch, [FakeResponse(status_code=403)])
-    with pytest.raises(InputError, match="Paste text"):
+    with pytest.raises(InputError, match="Paste"):
         fetch_job_description("https://www.indeed.com/viewjob?jk=1")
 
 

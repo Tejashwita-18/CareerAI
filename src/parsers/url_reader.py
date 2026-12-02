@@ -35,7 +35,7 @@ REQUEST_HEADERS = {
     "Accept-Language": "en-AU,en;q=0.9",
 }
 
-PASTE_INSTEAD = "Open the page, copy the job description and paste it into the “Paste text” tab instead."
+PASTE_INSTEAD = "Open the page, copy the job description and paste it into the “Paste” tab instead."
 
 BLOCKED_MESSAGE = (
     "We couldn't read a job description from that page. Some sites (such as Indeed, "

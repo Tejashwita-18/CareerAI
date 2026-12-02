@@ -10,11 +10,19 @@ import html
 import streamlit as st
 
 # Served from the static/ folder (Streamlit strips inline <svg> from HTML).
-LOGO_IMG = '<img src="app/static/logo.svg" alt="" width="30" height="30">'
+LOGO_IMG = '<img src="app/static/logo.svg" alt="" width="28" height="28">'
 GITHUB_ICON = '<span class="github-icon" aria-hidden="true"></span>'
 
-ICONS = {"found": "✓", "missing": "✕", "warn": "!"}
-SCREEN_READER_STATUS = {"found": "on your resume", "missing": "missing"}
+# Badge text for each status. The colour is set by the CSS class.
+BADGES = {
+    "found": "Found",
+    "missing": "Missing",
+    "missing soft": "Missing",
+    "covered": "Not needed",
+    "pass": "Passed",
+    "warn": "Could be better",
+    "fail": "Needs fixing",
+}
 
 
 def esc(text):
@@ -27,67 +35,63 @@ def show(markup):
     st.html(markup)
 
 
-def badge(text, tone):
-    """A small rounded label. tone: good, warn, bad or neutral."""
-    return f'<span class="badge {tone}">{esc(text)}</span>'
-
-
-def chip(name, kind, note="", soft=False):
+def icon(name, colour=""):
     """
-    A skill label shaped like a highlighter stroke.
-    kind: "found", "missing" or "neutral". soft=True for nice-to-have skills.
+    A Material Symbols icon (the icon font Streamlit already loads).
+    With a colour ("blue", "teal", "orange" or "violet") it sits in a
+    tinted square, as on the score cards.
     """
-    classes = "chip " + kind
-    if soft:
-        classes += " soft"
-
-    content = ""
-    if kind in ICONS:
-        content += f'<span aria-hidden="true">{ICONS[kind]}</span>'
-    content += esc(name)
-    if note:
-        content += f"<small>{esc(note)}</small>"
-    if kind in SCREEN_READER_STATUS:
-        content += f'<span class="sr-only">({SCREEN_READER_STATUS[kind]})</span>'
-
-    return f'<span class="{classes}">{content}</span>'
+    glyph = f'<span class="mi" aria-hidden="true">{name}</span>'
+    if colour:
+        return f'<span class="icon-chip {colour}">{glyph}</span>'
+    return glyph
 
 
-def chips(chip_list, empty_text="None"):
-    """Wrap chips in a row, or show a short note if there are none."""
-    if not chip_list:
-        return f'<p class="empty-note">{esc(empty_text)}</p>'
-    return '<div class="chips">' + "".join(chip_list) + "</div>"
+def badge(status):
+    """A small coloured label such as "Found" or "Needs fixing"."""
+    return f'<span class="badge {status}">{BADGES[status]}</span>'
 
 
-def strip(parts, label):
+def section_title(title, help_text="", first=False):
     """
-    A thin segmented bar. parts is a list of (kind, width, title):
-    kind sets the colour, width the relative size, title the hover text.
+    A heading inside a results tab, with an optional line of help.
+    first=True for the heading at the very top of a tab (no space above it).
     """
-    spans = ""
-    for kind, width, title in parts:
-        spans += f'<span class="{kind}" style="flex:{width}" title="{esc(title)}"></span>'
-    return f'<div class="strip" role="img" aria-label="{esc(label)}">{spans}</div>'
+    css_class = "section-title first" if first else "section-title"
+    markup = f'<h3 class="{css_class}">{esc(title)}</h3>'
+    if help_text:
+        markup += f'<p class="section-help">{esc(help_text)}</p>'
+    return markup
 
 
-def point_list(items, kind):
+def empty_note(text):
+    return f'<p class="empty-note">{esc(text)}</p>'
+
+
+def item_list(items, style, empty_text="Nothing to note here."):
     """
-    A list with a mark in front of each item.
-    kind: "found" (✓), "missing" (!) or "step" (1, 2, 3 ...).
+    A list of sentences.
+
+    style is "good" (a tick before each item), "gap" (a dash before each
+    item) or "steps" (numbered, for things to do in order).
     """
     if not items:
-        return '<p class="empty-note">Nothing to show here.</p>'
+        return empty_note(empty_text)
 
     rows = ""
-    for number, item in enumerate(items, start=1):
-        if kind == "step":
-            mark = f'<span class="mark step">{number}</span>'
-        elif kind == "found":
-            mark = '<span class="mark found" aria-hidden="true">✓</span>'
-        else:
-            mark = '<span class="mark missing" aria-hidden="true">!</span>'
-        rows += f"<li>{mark}<span>{esc(item)}</span></li>"
+    for item in items:
+        rows += f"<li>{esc(item)}</li>"
 
-    tag = "ol" if kind == "step" else "ul"
-    return f'<{tag} class="point-list">{rows}</{tag}>'
+    tag = "ol" if style == "steps" else "ul"
+    return f'<{tag} class="item-list {style}">{rows}</{tag}>'
+
+
+def chips(words, empty_text):
+    """Plain word tags, e.g. other skills or keywords to add."""
+    if not words:
+        return empty_note(empty_text)
+
+    spans = ""
+    for word in words:
+        spans += f'<span class="chip">{esc(word)}</span>'
+    return f'<div class="chip-row">{spans}</div>'

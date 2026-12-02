@@ -36,4 +36,5 @@ def analyze(resume, job, api_key="", models=None, request_function=None):
         jd_word_count=job.word_count,
         jd_source=job.source,
         feedback=feedback,
+        jd_text=job.text,
     )

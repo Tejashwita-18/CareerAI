@@ -2,7 +2,7 @@
 # Docs: https://docs.streamlit.io/develop/api-reference/configuration/config.toml
 
 [server]
-enableStaticServing = true      # serves the fonts in /static
+enableStaticServing = true      # serves the logo and fonts in /static
 maxUploadSize = 10              # MB
 
 [client]
@@ -13,52 +13,64 @@ showErrorDetails = "none"       # never show raw tracebacks to visitors
 gatherUsageStats = false
 
 [theme]
-font = "Instrument Sans, system-ui, sans-serif"
-headingFont = "Bricolage Grotesque, system-ui, sans-serif"
-baseRadius = "10px"
-buttonRadius = "10px"
+font = "IBM Plex Sans, system-ui, sans-serif"
+headingFont = "IBM Plex Sans, system-ui, sans-serif"
+baseRadius = "8px"
+buttonRadius = "8px"
 showWidgetBorder = true
 
 [[theme.fontFaces]]
-family = "Instrument Sans"
-url = "app/static/fonts/InstrumentSans.woff2"
-weight = "400 700"
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans.woff2"
+weight = "100 700"
 style = "normal"
 
 [[theme.fontFaces]]
-family = "Instrument Sans"
-url = "app/static/fonts/InstrumentSans-Italic.woff2"
-weight = "400 700"
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Italic.woff2"
+weight = "100 700"
 style = "italic"
 
-[[theme.fontFaces]]
-family = "Bricolage Grotesque"
-url = "app/static/fonts/BricolageGrotesque.woff2"
-weight = "200 800"
-style = "normal"
-
+# Main area: cool light grey in light mode, deep blue-grey in dark mode.
 [theme.light]
-primaryColor = "#2445D9"
-backgroundColor = "#F6F7FA"
-secondaryBackgroundColor = "#ECEFF5"
-textColor = "#17213B"
-borderColor = "#D5DAE5"
-linkColor = "#2445D9"
-greenColor = "#1F8A34"
-redColor = "#C8304F"
-orangeColor = "#B86E00"
-yellowColor = "#B88A00"
-blueColor = "#2445D9"
+primaryColor = "#2D6BDB"
+backgroundColor = "#EEF2F8"
+secondaryBackgroundColor = "#E3E9F2"
+textColor = "#13223A"
+borderColor = "#D0D9E6"
+linkColor = "#2D6BDB"
+greenColor = "#17945B"
+redColor = "#D23F3F"
+orangeColor = "#C98A0B"
+yellowColor = "#C98A0B"
+blueColor = "#2D6BDB"
 
 [theme.dark]
-primaryColor = "#8FA4FF"
-backgroundColor = "#0F1320"
-secondaryBackgroundColor = "#1A2033"
-textColor = "#E8ECF6"
-borderColor = "#2C3550"
-linkColor = "#A9B9FF"
-greenColor = "#4ADE80"
-redColor = "#FB7185"
-orangeColor = "#FBBF24"
-yellowColor = "#FCD34D"
-blueColor = "#8FA4FF"
+primaryColor = "#5B9BF5"
+backgroundColor = "#0D1522"
+secondaryBackgroundColor = "#1A2638"
+textColor = "#E4EBF4"
+borderColor = "#2A3A50"
+linkColor = "#7DB0F7"
+greenColor = "#4CC38A"
+redColor = "#F27777"
+orangeColor = "#F0B94A"
+yellowColor = "#F0B94A"
+blueColor = "#5B9BF5"
+
+# The side panel with the inputs is navy in both modes.
+[theme.light.sidebar]
+backgroundColor = "#10243F"
+secondaryBackgroundColor = "#1A3354"
+textColor = "#E8EEF7"
+borderColor = "#2E4C72"
+primaryColor = "#2F6FE0"
+linkColor = "#9CC3FF"
+
+[theme.dark.sidebar]
+backgroundColor = "#0A1627"
+secondaryBackgroundColor = "#13253D"
+textColor = "#E8EEF7"
+borderColor = "#264163"
+primaryColor = "#2F6FE0"
+linkColor = "#9CC3FF"
